@@ -63,7 +63,21 @@ You should see as output:
 1-introduction.ipynb  2-benthic.ipynb  3-pelagic.ipynb  4-custom-and-library.ipynb  config  custom_algorithm  images  metadata
 ```
 
-#### 5. Launch Jupyter with the Paidiver Environment
+#### 5. Set up the Bring Your Own Data files
+
+After extracting `tutorials.zip`, open a Jupyter terminal and copy the shared BYOD archive into your tutorials directory. The archive provides the images, CSV metadata, and configuration files for Tutorial 5.
+
+```bash
+cd
+micromamba activate /work/scratch-nopw2/tobfer/paidiver
+cd paidiver/tutorials
+cp /groups/paidiver/byod.zip byod.zip
+unzip byod.zip
+```
+
+Check that `byod/config` exists inside `~/paidiver/tutorials`. Open `5-byod.ipynb` from the tutorials directory and select the **Paidiver** kernel.
+
+#### 6. Launch Jupyter with the Paidiver Environment
 
 - Open a new Jupyter launcher by clicking **File** > **New Launcher**.
 - A new notebook and console option named **Paidiver** should now be available (this may take about a minute to appear):
@@ -72,7 +86,7 @@ You should see as output:
 
 - Click on **Paidiver** to open a notebook.
 
-#### 6. Verify the Installation
+#### 7. Verify the Installation
 
 Run the following command in the first cell:
 

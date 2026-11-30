@@ -1,0 +1,31 @@
+general:
+  input_path: "/groups/paidiver/byod/jc298trials/images"
+  output_path: "output/jc298trials"
+  metadata_path: "metadata/jc298trials.csv"
+  metadata_type: "CSV_FILE"
+  image_open_args:
+    image_type: "dng"  # Open camera RAW files through Paidiverpy’s RawPy loader.
+    params:
+      use_camera_wb: true  # Use the white-balance multipliers stored by the camera.
+      output_bps: 8  # Render 8-bit RGB for the notebook gallery.
+      half_size: true  # Halve width and height to reduce demo memory and runtime.
+  n_jobs: 2
+  sampling:
+    - mode: fixed
+      params:
+        value: 3  # Keep the DNG demo small while comparing rendered images.
+steps:
+  - library:
+      name: lift_shadows
+      library: skimage
+      function: exposure.adjust_gamma
+      params:
+        gamma: 0.9  # Just below 1 to lift shadows gently.
+  - library:
+      name: smooth_while_preserving_edges
+      library: opencv
+      function: bilateralFilter
+      params:
+        d: 5  # Use a small neighbourhood to keep smoothing local.
+        sigmaColor: 12  # Limit blending across differences in 8-bit intensity.
+        sigmaSpace: 3  # Give nearby pixels more weight than distant ones.

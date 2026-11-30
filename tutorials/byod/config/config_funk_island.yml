@@ -1,0 +1,30 @@
+general:
+  input_path: "/groups/paidiver/byod/funk_island/images"
+  output_path: "output/funk_island"
+  metadata_path: "metadata/funk_island.csv"
+  metadata_type: "CSV_FILE"
+  n_jobs: 8
+  rename: "UUID"  # Assign a unique identifier to each image filename.
+  sampling:
+    - mode: fixed
+      params:
+        value: 5  # Compare a small sample before increasing the batch size.
+
+steps:
+  - colour:
+      name: reduce_cyan_cast
+      mode: colour_alteration
+      params:
+        method: white_balance  # Balance RGB channels to reduce the cyan cast before brightening.
+  - library:
+      name: lift_shadows
+      library: skimage
+      function: exposure.adjust_gamma
+      params:
+        gamma: 0.85  # Lift dark seabed detail after white balance.
+  - library:
+      name: reduce_speckle
+      library: opencv
+      function: medianBlur
+      params:
+        ksize: 3  # Reduce isolated speckle with a small 3 × 3 window.

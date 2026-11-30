@@ -1,0 +1,26 @@
+general:
+  input_path: "/groups/paidiver/byod/uvp6/images"
+  output_path: "output/uvp6"
+  metadata_path: "metadata/uvp6.csv"
+  metadata_type: "CSV_FILE"
+  n_jobs: 1  # Match this worker count to the CPUs allocated for the run.
+  sampling:
+    - mode: fixed
+      params:
+        value: 1000  # Cap the batch before opening images.
+steps:
+  - colour:
+      name: soften_background_noise
+      mode: gaussian_blur
+      params:
+        sigma: 0.6  # A narrow blur softens noise while limiting loss of fine detail.
+  - colour:
+      name: local_contrast
+      mode: contrast
+      params:
+        method: clahe  # Enhance local contrast after smoothing the background.
+        clip_limit: 0.01  # Limit contrast amplification so noise stays less prominent.
+  - library:
+      name: invert_intensity
+      library: skimage
+      function: util.invert  # Compare faint features in a negative display.

@@ -56,6 +56,16 @@ The workshop uses 374 seabed photographs collected at 19 stations during the CEN
 
 Sources: [JNCC image collection](https://jncc.resourcespace.com/pages/search.php?search=%21collection99) and [CEND0513 survey report](https://data.jncc.gov.uk/data/a74dc2aa-e8e9-4f23-81a2-287eefa7a47d/JNCC-CEFAS-28-FINAL-WEB.pdf). The images are credited to JNCC and Cefas and licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
+### Bring Your Own Data (BYOD)
+
+Tutorial 5 demonstrates three datasets, each with a prepared CSV and pipeline configuration:
+
+- **UVP6** uses water-column imagery to explore noise reduction, local contrast, and intensity inversion.
+- **James Cook 298 trials** uses DNG camera files to demonstrate RAW decoding, shadow adjustment, and edge-preserving smoothing.
+- **Funk Island** uses seabed imagery to demonstrate white balance, shadow adjustment, and speckle reduction.
+
+Copy and extract the separate BYOD archive before opening Tutorial 5. Follow the setup instructions for your platform. [DSP BYOD setup](DSP.md#5-set-up-the-bring-your-own-data-files) · [JASMIN BYOD setup](jasmin.md#5-set-up-the-bring-your-own-data-files)
+
 ## Tutorials
 
 | Tutorial | What you will do |
@@ -64,5 +74,6 @@ Sources: [JNCC image collection](https://jncc.resourcespace.com/pages/search.php
 | [2. Benthic imagery](https://github.com/paidiver/paidiver-workshop/blob/main/tutorials/2-benthic.ipynb) | Read the JNCC iFDO metadata, select an acquisition interval, and evaluate contrast, sharpening, and cropping. |
 | [3. Pelagic imagery](https://github.com/paidiver/paidiver-workshop/blob/main/tutorials/3-pelagic.ipynb) | Compare illumination correction, local contrast, and gentle smoothing on plankton images. |
 | [4. Custom and library algorithms](https://github.com/paidiver/paidiver-workshop/blob/main/tutorials/4-custom-and-library.ipynb) | Run a Python intensity inversion and an OpenCV median filter on a benthic dataset, then compare the same image across steps. |
+| [5. Bring your own data](https://github.com/paidiver/paidiver-workshop/blob/main/tutorials/byod/5-byod.ipynb) | Choose a workshop dataset, test a custom and library pipeline on a small sample, then process a larger batch in parallel and export images and iFDO metadata. |
 
 These example datasets provide a foundation for users to explore the functionalities of the Paidiverpy package and conduct their analyses effectively.
