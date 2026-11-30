@@ -71,7 +71,7 @@ After extracting `tutorials.zip`, open a Jupyter terminal and copy the shared BY
 cd
 micromamba activate /work/scratch-nopw2/tobfer/paidiver
 cd paidiver/tutorials
-cp /groups/paidiver/byod.zip byod.zip
+cp /work/scratch-nopw2/tobfer/paidiverpy/byod.zip byod.zip
 unzip byod.zip
 ```
 
